@@ -46,7 +46,7 @@
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "husky": "^9.1.7",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-organize-imports": "^4.3.0",
     "pretty-quick": "^4.2.2",
     "tsx": "^4.23.15",
