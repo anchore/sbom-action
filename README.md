@@ -19,13 +19,14 @@ and upload the SBOM as a release asset.
 
 > [!IMPORTANT]
 > To upload the SBOM to releases, you will need to give the action permission to read the artifact from the action, and write it to the release:
+>
 > ```yaml
 > jobs:
->  build:
->    permissions:
->      actions: read
->      contents: write
->    steps:
+>   build:
+>     permissions:
+>       actions: read
+>       contents: write
+>     steps:
 > ```
 
 ## Example Usage
@@ -133,19 +134,24 @@ use the `artifact-name` parameter:
 
 ## Permissions
 
-This action needs the following permissions, depending on how it is being used:
+Grant the job's `GITHUB_TOKEN` only the permissions needed for the operations you use.
 
-```
-contents: write # for sbom-action artifact uploads
+| Operation                                                                                                                                                                               | Required `GITHUB_TOKEN` permissions                                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Upload an SBOM as an artifact in the current workflow run (`upload-artifact: true`)                                                                                                     | No additional permissions                                                                                                                                                                                                                          |
+| [Submit a dependency snapshot](https://docs.github.com/en/rest/dependency-graph/dependency-submission#create-a-snapshot-of-dependencies-for-a-repository) (`dependency-snapshot: true`) | `contents: write`                                                                                                                                                                                                                                  |
+| Attach an SBOM to a GitHub release                                                                                                                                                      | `actions: read` to [download workflow artifacts](https://docs.github.com/en/rest/actions/artifacts#download-an-artifact), and `contents: write` to [upload release assets](https://docs.github.com/en/rest/releases/assets#upload-a-release-asset) |
+
+For example, with `dependency-snapshot: true`, add the following to the job
+that runs this action:
+
+```yaml
+permissions:
+  contents: write
 ```
 
-If attaching release assets, the `actions: read` permission is also required.
-This may be implicit for public repositories, but is likely to be necessary for
-private repositories.
-
-```
-actions: read # to find workflow artifacts when attaching release assets
-```
+Combine the permissions when the job uses multiple operations. Other steps in
+the job, such as `actions/checkout`, may require their own permissions.
 
 ## Configuration
 
