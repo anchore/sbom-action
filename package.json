@@ -51,7 +51,7 @@
     "pretty-quick": "^4.2.2",
     "tsx": "^4.23.16",
     "type-fest": "^6.0.3",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.76.0"
   },
   "engines": {
